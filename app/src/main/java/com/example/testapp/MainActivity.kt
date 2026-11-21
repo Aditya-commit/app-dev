@@ -1,6 +1,8 @@
 package com.example.testapp
 
+import android.app.ComponentCaller
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -25,6 +27,12 @@ class MainActivity : ComponentActivity() {
                 AppNavigation()
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        println(intent.data)
+        println(intent.type)
     }
 
     override fun onStart() {
