@@ -42,6 +42,7 @@ fun SettingsScreen(){
     val context : Context = LocalContext.current
     var previewImgUrl by rememberSaveable { mutableStateOf("".toUri()) }
 
+    // USE THIS WHEN YOU WANT TO GET THE DATA FROM THE ACTIVITY YOU LAUNCHED
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()){
         result ->
         val data = result.data
@@ -71,6 +72,7 @@ fun SettingsScreen(){
                 onClick = {
                     val intent = Intent(context , SecondActivity::class.java).apply {
                         data = "https://picsum.photos/200/300".toUri()
+                        // YOU SHOULD USE THE TYPE WITH IMPLICIT INTENT . WITH EXPLICIT INTENT ANDROID ALREADY KNOWS WHICH ACTIVITY SHOULD RECIEVE THE INTENT
                     } // EXPLICIT INTENT
                     try{
                         context.startActivity(intent)
@@ -134,10 +136,10 @@ fun SettingsScreen(){
                 onClick = {
                     val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
                         type="image/*"
-                    } // THIS TELL THE ANDROID THAT OPEN YOUTUBE TO VIEW ANY VIDEO (WHICH IS KNOWN BY THE DATA HERE)
+                    }
 
                     try{
-                        launcher.launch(intent)
+                        launcher.launch(intent) // USE THIS WHEN YOU WANT TO GET THE DATA FROM THE ACTIVITY YOU LAUNCHED
                     }
                     catch(e : Exception){
                         println(e.message)

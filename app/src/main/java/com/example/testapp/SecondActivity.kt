@@ -13,9 +13,11 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.example.testapp.second_activity.screen.ActivityDisplay
 import com.example.testapp.second_activity.screen.ImageViewer
 import com.example.testapp.second_activity.views.IntentViewModel
 import com.example.testapp.ui.theme.TestAppTheme
+import io.ktor.http.ContentType
 
 class SecondActivity : ComponentActivity() {
 
@@ -45,8 +47,38 @@ class SecondActivity : ComponentActivity() {
                             }
                         }
                     ) {
-                        Text("Back To Main Activity")
+                        Text("Move Forward to Main Activity")
                     }
+                    Button(
+                        onClick = {
+                            finish()
+
+                            // Closes only the current Activity and returns to whatever Activity was behind it in the stack.
+                        }
+                    ) {
+                        Text("Back To main Activity")
+                    }
+                    Button(
+                        onClick = {
+                            finishAffinity()
+
+                            // Closes the current Activity and every Activity below it in the same task that shares the same taskAffinity (usually your entire app's stack).
+                            // WHEN TO USE:
+                            // ------------
+                            // Exiting the whole app (e.g., an "Exit App" button) or clearing a multi-Activity onboarding/checkout flow so pressing Back doesn't return to earlier screens.
+                        }
+                    ) {
+                        Text("Close App")
+                    }
+                    Button(
+                        onClick = {
+                            finishAndRemoveTask()
+                            // Closes the current Activity, finishes all Activities in the task, and removes the app's preview card from the Android Recents screen.
+                        }
+                    ) {
+                        Text("Close App and Remove from Recent Screen")
+                    }
+                    ActivityDisplay()
                 }
             }
         }

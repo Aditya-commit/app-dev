@@ -55,7 +55,7 @@ fun SocialLogins(
     usernameViewModel : UsernameViewModel = viewModel()
 ) {
 
-    val usernameState by usernameViewModel.username.collectAsStateWithLifecycle() // collectAsStateWithLifecycle SUBSCRIBES THIS VARIABLE WITH THE VIEW MODEL STATE CHANGES
+    val usernameState by usernameViewModel.username.collectAsStateWithLifecycle() // collectAsStateWithLifecycle SUBSCRIBES THIS VARIABLE WITH THE VIEW MODEL STATE CHANGES . This API automatically starts collecting when the UI enters the Started state and stops when it goes to the background, preventing unnecessary resource consumption
     val usernameInteractionSource = remember { MutableInteractionSource() }
     val usernameFocusRequester = remember { FocusRequester() }
 
