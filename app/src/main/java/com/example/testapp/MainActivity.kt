@@ -13,7 +13,9 @@ import com.example.testapp.login.SocialLogins
 import com.example.testapp.posts.PostContainer
 import com.example.testapp.state.StateManagement
 import com.example.testapp.ui.theme.TestAppTheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

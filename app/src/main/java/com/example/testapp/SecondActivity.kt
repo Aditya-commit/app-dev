@@ -11,12 +11,15 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.example.testapp.second_activity.screen.ActivityDisplay
 import com.example.testapp.second_activity.screen.ImageViewer
 import com.example.testapp.second_activity.views.IntentViewModel
 import com.example.testapp.ui.theme.TestAppTheme
+import dagger.hilt.android.AndroidEntryPoint
 import io.ktor.http.ContentType
 
 class SecondActivity : ComponentActivity() {
@@ -48,6 +51,20 @@ class SecondActivity : ComponentActivity() {
                         }
                     ) {
                         Text("Move Forward to Main Activity")
+                    }
+                    Button(
+                        onClick = {
+                            val intent = Intent(context , ThirdActivity::class.java)
+                            try{
+                                startActivity(intent)
+                            }
+                            catch (e : Exception){
+                                println(e.message)
+                                println("Failed to start this activity")
+                            }
+                        }
+                    ) {
+                        Text("Third Activity")
                     }
                     Button(
                         onClick = {
